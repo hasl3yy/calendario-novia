@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Calendario de Adviento ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fuentes bonitas de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Efecto de nieve de fondo -->
+    <div id="nieve-container"></div>
+
+    <header>
+        <h1>🎄 Nuestro Adviento 🎄</h1>
+        <p>Un pequeño detalle para ti cada día hasta Navidad ❤️</p>
+        
+        <!-- Botón de Música -->
+        <button id="btn-musica" class="btn-musica">🎵 Poner musiquita</button>
+        <audio id="musica-fondo" loop>
+            <source src="assets/musica.mp3" type="audio/mpeg">
+        </audio>
+    </header>
+
+    <!-- Aquí se generarán las 24 casillas automáticamente -->
+    <main class="calendario-grid" id="calendario"></main>
+
+    <!-- Ventana emergente (Modal) para ver la sorpresa -->
+    <div id="modal" class="modal oculto">
+        <div class="modal-contenido">
+            <span id="cerrar-modal" class="cerrar">&times;</span>
+            <h2 id="modal-titulo">Día 1</h2>
+            <img id="modal-imagen" src="" alt="Recuerdo" class="oculto">
+            <p id="modal-mensaje"></p>
+            
+            <!-- Diseño especial si el día tiene un cupón -->
+            <div id="modal-cupon" class="cupon oculto">
+                <span class="cupon-etiqueta">🎟️ CUPÓN DE PAREJA</span>
+                <h3 id="cupon-texto"></h3>
+                <small>Válido cuando tú quieras • Sin fecha de caducidad</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
