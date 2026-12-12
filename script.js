@@ -632,32 +632,6 @@ document.getElementById("btn-canjear").addEventListener("click", () => {
     lanzarConfeti(40);
 });
 
-// --- MÚSICA ---
-const btnMusica = document.getElementById("btn-musica");
-const musicaFondo = document.getElementById("musica-fondo");
-const modalAudio = document.getElementById("modal-audio");
-let sonando = false;
-let reanudarFondo = false;
-
-function actualizarBotonMusica() {
-    btnMusica.textContent = sonando ? "⏸️ Pausar música" : "🎵 Poner musiquita";
-}
-
-function iniciarMusica() {
-    musicaFondo.play()
-        .then(() => { sonando = true; actualizarBotonMusica(); })
-        .catch(() => { sonando = false; actualizarBotonMusica(); });
-}
-
-btnMusica.addEventListener("click", () => {
-    if (sonando) {
-        musicaFondo.pause();
-        sonando = false;
-        actualizarBotonMusica();
-    } else {
-        iniciarMusica();
-    }
-});
 
 // Si el día trae una nota de voz, la música de fondo se pausa y luego vuelve
 modalAudio.addEventListener("play", () => {
@@ -671,15 +645,13 @@ modalAudio.addEventListener("pause", volverFondo);
 modalAudio.addEventListener("ended", volverFondo);
 
 // --- PANTALLA DE BIENVENIDA ---
-function entrar(conMusica) {
-    if (conMusica) iniciarMusica();
+function entrar() {
     bienvenida.classList.add("saliendo");
     setTimeout(() => bienvenida.classList.add("oculto"), 650);
     lanzarConfeti(70);
 }
 
-document.getElementById("btn-entrar-musica").addEventListener("click", () => entrar(true));
-document.getElementById("btn-entrar").addEventListener("click", () => entrar(false));
+document.getElementById("btn-entrar").addEventListener("click", entrar);
 
 // --- NIEVE ---
 function crearNieve() {
