@@ -1,5 +1,5 @@
 // ⚠️ CAMBIA ESTO A false ANTES DE ENVÍASELO A TU NOVIA
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
 const NOMBRE = "Mi amor";
 const WHATSAPP = "50258273158";
 const ANIO = 2026;
