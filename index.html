@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestro Calendario de Adviento ❤️</title>
     <link rel="stylesheet" href="style.css">
     <!-- Fuentes bonitas de Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <!-- Efecto de nieve de fondo -->
     <div id="nieve-container"></div>
@@ -30,7 +34,10 @@
     <header>
         <h1>🎄 Nuestro Adviento 🎄</h1>
         <p>Un pequeño detalle para ti cada día hasta Navidad ❤️</p>
-        <p id="cuenta-regresiva" class="cuenta-regresiva"></p>
+        <div class="pildoras">
+            <p id="cuenta-regresiva" class="cuenta-regresiva"></p>
+            <p id="juntos" class="cuenta-regresiva"></p>
+        </div>
 
         <!-- Progreso -->
         <div class="progreso">
@@ -62,11 +69,15 @@
             <img id="modal-imagen" src="" alt="Recuerdo" class="oculto">
             <p id="modal-mensaje"></p>
 
+            <p id="modal-razon" class="razon oculto"></p>
+            <audio id="modal-audio" controls class="oculto"></audio>
+
             <!-- Diseño especial si el día tiene un cupón -->
             <div id="modal-cupon" class="cupon oculto">
                 <span class="cupon-etiqueta">🎟️ CUPÓN DE PAREJA</span>
                 <h3 id="cupon-texto"></h3>
                 <small>Válido cuando tú quieras • Sin fecha de caducidad</small>
+                <button id="btn-canjear" class="btn-canjear">💌 Canjear cupón</button>
             </div>
         </div>
     </div>
@@ -80,8 +91,17 @@
         </div>
     </div>
 
+    <div id="modal-final" class="modal oculto">
+        <div class="modal-contenido final">
+            <span id="cerrar-final" class="cerrar">&times;</span>
+            <h2>🎄 Los abriste todos 🎄</h2>
+            <p id="final-texto"></p>
+        </div>
+    </div>
+
     <canvas id="confeti" class="confeti"></canvas>
 
     <script src="script.js"></script>
 </body>
+
 </html>

@@ -1,5 +1,8 @@
 // ⚠️ CAMBIA ESTO A false ANTES DE ENVIÁRSELO A TU NOVIA
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
+const NOMBRE = "Mi amor";
+const WHATSAPP = "50258273158";
+const DESDE = new Date(2026, 5, 22);
 
 // 🎁 PERSONALIZA AQUÍ LOS 24 DÍAS
 // Puedes dejar 'imagen' o 'cupon' vacíos ("") si ese día no lleva foto o cupón.
@@ -56,6 +59,35 @@ sorpresas[23] = {
     especial: true
 };
 
+const RAZONES = [
+    "Tu risa me arregla cualquier día",
+    "Cómo me cuidas sin que te lo pida",
+    "Tu forma de mirarme",
+    "Lo valiente que eres",
+    "Cómo te emocionas con lo que te gusta",
+    "Tus abrazos largos",
+    "Tu fortaleza y determinación",
+    "Tu paciencia conmigo",
+    "Cómo me haces sentir especial",
+    "Tu creatividad y talento",
+    "Tu generosidad y bondad",
+    "Cómo me entiendes sin palabras",
+    "Cómo me haces reír incluso en los días difíciles",
+    "Tu forma de sorprenderme",
+    "Cómo me apoyas en todo",
+    "Tu pasión por lo que amas",
+    "Tu ternura y dulzura",
+    "Cómo me inspiras a ser mejor",
+    "Tu honestidad y sinceridad",
+    "Cómo me haces sentir amado",
+    "Tu sentido del humor único",
+    "Cómo me motivas a seguir mis sueños",
+    "Cómo me haces sentir seguro y protegido",
+    "Tu amor incondicional"
+];
+
+sorpresas.forEach((s, i) => { if (!s.razon && RAZONES[i]) s.razon = RAZONES[i]; });
+
 // --- LÓGICA DEL CALENDARIO (No necesitas tocar nada de aquí hacia abajo) ---
 
 const calendarioEl = document.getElementById("calendario");
@@ -69,6 +101,7 @@ const bienvenida = document.getElementById("bienvenida");
 const hoy = new Date();
 const mesActual = hoy.getMonth(); // 11 es Diciembre (enero es 0)
 const diaActual = hoy.getDate();
+const modalFinal = document.getElementById("modal-final");
 
 // --- ALMACENAMIENTO SEGURO (no se rompe en modo privado) ---
 const CLAVE = "adviento_abiertos";
@@ -85,10 +118,21 @@ function cargarAbiertos() {
 function guardarAbiertos() {
     try {
         localStorage.setItem(CLAVE, JSON.stringify(diasAbiertos));
-    } catch (e) {}
+    } catch (e) { }
 }
 
 let diasAbiertos = cargarAbiertos();
+// Cupones canjeados
+const CLAVE_CANJE = "adviento_canjeados";
+function cargarCanjeados() {
+    try {
+        const d = JSON.parse(localStorage.getItem(CLAVE_CANJE));
+        return Array.isArray(d) ? d : [];
+    } catch (e) { return []; }
+}
+let canjeados = cargarCanjeados();
+let itemActual = null;
+let timerEscritura = null;
 
 // Pide al navegador que no borre el progreso
 if (navigator.storage && navigator.storage.persist) {
@@ -124,6 +168,7 @@ function renderizarCalendario() {
         const card = document.createElement("div");
         card.classList.add("dia-card", "c" + ((idx + Math.floor(idx / 4)) % 4));
 
+
         // Disponible si es diciembre y el día ya llegó, o estamos en modo prueba
         const estaDisponible = MODO_PRUEBA || (mesActual === 11 && item.dia <= diaActual);
         const yaAbierto = diasAbiertos.includes(item.dia);
@@ -131,6 +176,7 @@ function renderizarCalendario() {
         if (!estaDisponible) card.classList.add("bloqueado");
         if (estaDisponible && yaAbierto) card.classList.add("abierta");
         if (item.especial) card.classList.add("especial");
+        if (mesActual === 11 && item.dia === diaActual && !yaAbierto) card.classList.add("hoy");
 
         const icono = item.especial ? "🎄" : (item.cupon ? "🎟️" : "❤️");
 
@@ -167,6 +213,7 @@ function renderizarCalendario() {
 
     actualizarProgreso();
     actualizarBotonCupones();
+
 }
 
 // --- PROGRESO ---
@@ -178,8 +225,10 @@ function actualizarProgreso() {
         `${abiertos} de ${total} detalles descubiertos`;
 }
 
-// --- MODAL DE SORPRESA ---
-function prepararModal(titulo, mensaje, imagen, cupon, especial) {
+function prepararModal(titulo, mensaje, imagen, cupon, especial, item = null) {
+    clearInterval(timerEscritura);
+    itemActual = item;
+
     document.getElementById("modal-titulo").textContent = titulo;
     document.getElementById("modal-mensaje").textContent = mensaje;
 
@@ -191,9 +240,30 @@ function prepararModal(titulo, mensaje, imagen, cupon, especial) {
         imgEl.classList.add("oculto");
     }
 
+    const razonEl = document.getElementById("modal-razon");
+
+    if (item && item.razon) {
+        razonEl.textContent = `💗 Razón #${item.dia} por la que te amo: ${item.razon}`;
+        razonEl.classList.remove("oculto");
+    } else {
+        razonEl.classList.add("oculto");
+    }
+
+    const audioEl = document.getElementById("modal-audio");
+    audioEl.pause();
+    if (item && item.audio) {
+        audioEl.src = item.audio;
+        audioEl.classList.remove("oculto");
+    } else {
+        audioEl.removeAttribute("src");
+        audioEl.classList.add("oculto");
+    }
+
+
     const cuponEl = document.getElementById("modal-cupon");
     if (cupon) {
         document.getElementById("cupon-texto").textContent = cupon;
+        actualizarBotonCanjear();
         cuponEl.classList.remove("oculto");
     } else {
         cuponEl.classList.add("oculto");
@@ -203,6 +273,31 @@ function prepararModal(titulo, mensaje, imagen, cupon, especial) {
     modal.classList.remove("oculto");
 }
 
+function actualizarBotonCanjear() {
+    const btn = document.getElementById("btn-canjear");
+
+    const ya = itemActual && canjeados.includes(itemActual.dia);
+    btn.textContent = ya ? "✅ Cupón canjeado" : "💌 Canjear cupón";
+    btn.disabled = !!ya || !itemActual;
+}
+
+function escribirMensaje(texto) {
+    const el = document.getElementById("modal-mensaje");
+    el.textContent = "";
+    let i = 0;
+    timerEscritura = setInterval(() => {
+        el.textContent = texto.slice(0, ++i);
+        if (i >= texto.length) clearInterval(timerEscritura);
+    }, 35);
+}
+
+function mostrarFinal() {
+
+    document.getElementById("final-texto").textContent =
+        `${NOMBRE}, abriste las 24 casillas.\n\nCada una fue una excusa para decirte lo mucho que te quiero, pero lo mejor no cabía en ninguna: eres mi regalo favorito, hoy y todos los días. ❤️`;
+    document.getElementById("modal-final").classList.remove("oculto");
+    lanzarConfeti(150);
+}
 function mostrarBloqueado(dia) {
     prepararModal(
         "🔒 ¡Tranquila, curiosa!",
@@ -212,17 +307,17 @@ function mostrarBloqueado(dia) {
 }
 
 function abrirSorpresa(item) {
-    prepararModal(item.titulo, item.mensaje, item.imagen, item.cupon, item.especial);
+    prepararModal(item.titulo, item.mensaje, item.imagen, item.cupon, item.especial, item);
+    if (item.especial) escribirMensaje(item.mensaje);
 
-    // Confeti: más grande el día 24
     lanzarConfeti(item.especial ? 120 : 50);
 
-   // Guardar como abierto
     if (!diasAbiertos.includes(item.dia)) {
         diasAbiertos.push(item.dia);
         guardarAbiertos();
         actualizarProgreso();
         actualizarBotonCupones();
+        if (diasAbiertos.length >= sorpresas.length) setTimeout(mostrarFinal, 5000);
     }
 }
 
@@ -255,7 +350,7 @@ function abrirGaleriaCupones() {
 
             const etiqueta = document.createElement("span");
             etiqueta.className = "cupon-etiqueta";
-            etiqueta.textContent = `🎟️ DÍA ${s.dia}`;
+           etiqueta.textContent = `🎟️ DÍA ${s.dia}` + (canjeados.includes(s.dia) ? " ✅ canjeado" : "");
 
             const texto = document.createElement("h3");
             texto.textContent = s.cupon;
@@ -272,7 +367,42 @@ function abrirGaleriaCupones() {
 function cerrarModales() {
     modal.classList.add("oculto");
     modalCupones.classList.add("oculto");
+    modalFinal.classList.add("oculto");
 }
+
+cerrarModalBtn.addEventListener("click", () => modal.classList.add("oculto"));
+document.getElementById("cerrar-cupones").addEventListener("click", () => modalCupones.classList.add("oculto"));
+
+modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.add("oculto");
+});
+modalCupones.addEventListener("click", (e) => {
+    if (e.target === modalCupones) modalCupones.classList.add("oculto");
+});
+
+// Cerrar con la tecla Esc
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrarModales();
+});
+
+document.getElementById("btn-cupones").addEventListener("click", abrirGaleriaCupones);
+
+document.getElementById("btn-canjear").addEventListener("click", () => {
+    if (!itemActual) return;
+    const texto = `Hola mi amor 💌 Quiero canjear mi cupón del día ${itemActual.dia}: "${itemActual.cupon}"`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
+    if (!canjeados.includes(itemActual.dia)) {
+        canjeados.push(itemActual.dia);
+        try { localStorage.setItem(CLAVE_CANJE, JSON.stringify(canjeados)); } catch (e) {}
+    }
+    actualizarBotonCanjear();
+    lanzarConfeti(40);
+});
+
+document.getElementById("cerrar-final").addEventListener("click", () => modalFinal.classList.add("oculto"));
+modalFinal.addEventListener("click", (e) => {
+    if (e.target === modalFinal) modalFinal.classList.add("oculto");
+});
 
 cerrarModalBtn.addEventListener("click", () => modal.classList.add("oculto"));
 document.getElementById("cerrar-cupones").addEventListener("click", () => modalCupones.classList.add("oculto"));
@@ -333,7 +463,7 @@ function crearNieve() {
     for (let i = 0; i < 30; i++) {
         const copo = document.createElement("div");
         copo.classList.add("copo");
-        copo.textContent = "❄";
+        copo.textContent = i % 5 === 0 ? "💗" : "❄";
         copo.style.left = Math.random() * 100 + "vw";
         copo.style.animationDuration = (Math.random() * 5 + 5) + "s";
         copo.style.opacity = Math.random();
@@ -442,3 +572,10 @@ function animarConfeti() {
 crearNieve();
 actualizarCuentaRegresiva();
 renderizarCalendario();
+
+function actualizarJuntos() {
+    const dias = Math.floor((new Date() - DESDE) / 86400000);
+    document.getElementById("juntos").textContent = `💞 ${dias} días juntos y contando`;
+}
+document.querySelector("#bienvenida h2").textContent = `Para ti, ${NOMBRE}`;
+actualizarJuntos();
