@@ -334,6 +334,7 @@ header p {
     position: absolute;
     top: 12px; right: 18px;
     font-size: 1.8rem;
+    line-height: 1;
     cursor: pointer;
     color: #888;
 }
@@ -554,4 +555,26 @@ header p {
 .btn-canjear:disabled {
     background: #9e9e9e;
     cursor: default;
+}
+.btn-canjear.canjeado {
+    background: #2e7d4f;
+}
+
+/* ===== Accesibilidad ===== */
+.dia-card:focus-visible,
+.cerrar:focus-visible,
+.btn-canjear:focus-visible,
+.btn-musica:focus-visible,
+.btn-bienvenida:focus-visible {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+}
+
+/* Menos animaciones si el dispositivo lo pide */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .copo { display: none; }
 }

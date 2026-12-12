@@ -5,16 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestro Calendario de Adviento ❤️</title>
+    <meta name="description" content="Un pequeño detalle para ti cada día hasta Navidad ❤️">
+    <meta property="og:title" content="Nuestro Calendario de Adviento ❤️">
+    <meta property="og:description" content="Un pequeño detalle para ti cada día hasta Navidad">
+    <meta name="theme-color" content="#4a0e23">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎄</text></svg>">
     <link rel="stylesheet" href="style.css">
     <!-- Fuentes bonitas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
+    <noscript>
+        <p style="padding:20px;text-align:center;">Para ver este calendario necesitas activar JavaScript 💌</p>
+    </noscript>
+
     <!-- Efecto de nieve de fondo -->
-    <div id="nieve-container"></div>
+    <div id="nieve-container" aria-hidden="true"></div>
 
     <!-- Pantalla de bienvenida -->
     <div id="bienvenida" class="bienvenida">
@@ -59,7 +70,7 @@
     </header>
 
     <!-- Aquí se generarán las 24 casillas automáticamente -->
-    <main class="calendario-grid" id="calendario"></main>
+    <main class="calendario-grid" id="calendario" aria-label="Calendario de adviento"></main>
 
     <!-- Ventana emergente (Modal) para ver la sorpresa -->
     <div id="modal" class="modal oculto">
@@ -91,6 +102,7 @@
         </div>
     </div>
 
+    <!-- Mensaje final (al abrir las 24 casillas) -->
     <div id="modal-final" class="modal oculto">
         <div class="modal-contenido final">
             <span id="cerrar-final" class="cerrar">&times;</span>
@@ -99,7 +111,7 @@
         </div>
     </div>
 
-    <canvas id="confeti" class="confeti"></canvas>
+    <canvas id="confeti" class="confeti" aria-hidden="true"></canvas>
 
     <script src="script.js"></script>
 </body>
