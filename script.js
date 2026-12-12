@@ -1,5 +1,5 @@
-// ⚠️ CAMBIA ESTO A false ANTES DE ENVIÁRSELO A TU NOVIA
-const MODO_PRUEBA = false;
+// ⚠️ CAMBIA ESTO A false ANTES DE ENVÍASELO A TU NOVIA
+const MODO_PRUEBA = true;
 const NOMBRE = "Mi amor";
 const WHATSAPP = "50258273158";
 const ANIO = 2026;
@@ -11,7 +11,6 @@ const BLOQUEAR_RELLENO = true;
 // 🎁 LOS 24 DÍAS
 // Puedes dejar 'imagen' o 'cupon' vacíos ("") si ese día no lleva foto o cupón.
 // 📷 Días con foto: 1, 3, 7, 10, 14, 17, 20 y 24 (assets/diaN.jpg)
-// 🎙️ Si un día lleva nota de voz, agrega:  audio: "assets/dia12.mp3"
 const sorpresas = [
     {
         dia: 1,
@@ -158,7 +157,7 @@ const sorpresas = [
         titulo: "Noche de juegos",
         mensaje: "Un poquito de competencia sana nunca viene mal. Eso sí, la ganadora de hoy ya la conozco.",
         imagen: "",
-        cupon: "Vale por un picnic 🌆💛"
+        cupon: "Vale por una tarde de juegos 🌆💛"
     },
     {
         dia: 22,
@@ -178,7 +177,8 @@ const sorpresas = [
     {
         dia: 24,
         titulo: "Feliz Navidad, mi amor 🎄",
-        mensaje: "Mi amor:\n\nHoy es el ultimo dia del calendario que te prepare\n\nCada dia que pasa contigo es algo que agradezco tenerte a mi lado \n\nEres mi regalo de navidad, lo mejor que me trajo esta vida\n\nTe amo mas que a nada mi niña linda\n\n Feliz navidad mi niña bella\n\neres mi luz, mi sol, mi vida y todo para mi me encantas\n\nte amo tanto gracias por cada dia esforzarte por mi, eres mi vida enter\n\n espero estes leyendo esto tu sola porque me da verguenza\n\nTE AMOOOOO❤️❤️",        imagen: "assets/dia24.jpg",
+        mensaje: "Mi amor:\n\nHoy es el ultimo dia del calendario que te prepare\n\nCada dia que pasa contigo es algo que agradezco tenerte a mi lado \n\nEres mi regalo de navidad, lo mejor que me trajo esta vida\n\nTe amo mas que a nada mi niña linda\n\n Feliz navidad mi niña bella\n\neres mi luz, mi sol, mi vida y todo para mi me encantas\n\nte amo tanto gracias por cada dia esforzarte por mi, eres mi vida enter\n\n espero estes leyendo esto tu sola porque me da verguenza\n\nTE AMOOOOO❤️❤️",
+        imagen: "assets/dia24.jpg",
         cupon: "Vale por un detalle dulce o un capricho navideño a tu elección 🍬🎄",
         especial: true
     }
@@ -202,10 +202,10 @@ sorpresas.sort((a, b) => a.dia - b.dia);
 const RAZONES = [
     "Tu risa me arregla cualquier día",
     "Cómo me cuidas sin que te lo pida",
-    "Como no te rindes nunca y siempre das lo mejor de ti",
-    "Lo fuerte que eres",
+    "Tu forma de mirarme",
+    "Lo valiente que eres",
     "Cómo te emocionas con lo que te gusta",
-    "Tus caricias y abrazos",
+    "Tus abrazos largos",
     "Tu fortaleza y determinación",
     "Tu paciencia conmigo",
     "Cómo me haces sentir especial",
@@ -428,16 +428,6 @@ function prepararModal(titulo, mensaje, imagen, cupon, especial, item = null) {
         razonEl.classList.add("oculto");
     }
 
-    const audioEl = document.getElementById("modal-audio");
-    audioEl.pause();
-    if (item && item.audio) {
-        audioEl.src = item.audio;
-        audioEl.classList.remove("oculto");
-    } else {
-        audioEl.removeAttribute("src");
-        audioEl.classList.add("oculto");
-    }
-
     const cuponEl = document.getElementById("modal-cupon");
     if (cupon) {
         document.getElementById("cupon-texto").textContent = cupon;
@@ -571,7 +561,6 @@ function cerrarDia() {
     if (modal.classList.contains("oculto")) return;
     clearInterval(timerEscritura);
     timerEscritura = null;
-    document.getElementById("modal-audio").pause();
     modal.classList.add("oculto");
     if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
     if (pendienteFinal) {
@@ -631,18 +620,6 @@ document.getElementById("btn-canjear").addEventListener("click", () => {
     actualizarBotonCanjear();
     lanzarConfeti(40);
 });
-
-
-// Si el día trae una nota de voz, la música de fondo se pausa y luego vuelve
-modalAudio.addEventListener("play", () => {
-    if (sonando) { musicaFondo.pause(); reanudarFondo = true; }
-});
-function volverFondo() {
-    if (reanudarFondo && sonando) musicaFondo.play().catch(() => { });
-    reanudarFondo = false;
-}
-modalAudio.addEventListener("pause", volverFondo);
-modalAudio.addEventListener("ended", volverFondo);
 
 // --- PANTALLA DE BIENVENIDA ---
 function entrar() {

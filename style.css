@@ -62,7 +62,7 @@ header p {
     gap: 10px;
 }
 
-.btn-musica {
+.btn-header {
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid #ffd700;
     color: #ffd700;
@@ -74,7 +74,7 @@ header p {
     transition: all 0.3s ease;
 }
 
-.btn-musica:hover {
+.btn-header:hover {
     background: #ffd700;
     color: #2c0713;
 }
@@ -501,18 +501,6 @@ header p {
     transform: translateY(-2px);
 }
 
-.btn-bienvenida.secundario {
-    background: transparent;
-    color: #888;
-    font-size: 0.85rem;
-    margin-top: 8px;
-}
-
-.btn-bienvenida.secundario:hover {
-    background: transparent;
-    color: #b71c1c;
-}
-
 .pildoras {
     display: flex;
     justify-content: center;
@@ -537,11 +525,6 @@ header p {
     padding: 8px 12px;
 }
 
-.modal-contenido audio {
-    width: 100%;
-    margin-bottom: 15px;
-}
-
 .btn-canjear {
     margin-top: 10px;
     background: #e91e63;
@@ -564,7 +547,7 @@ header p {
 .dia-card:focus-visible,
 .cerrar:focus-visible,
 .btn-canjear:focus-visible,
-.btn-musica:focus-visible,
+.btn-header:focus-visible,
 .btn-bienvenida:focus-visible {
     outline: 3px solid #ffd700;
     outline-offset: 2px;
