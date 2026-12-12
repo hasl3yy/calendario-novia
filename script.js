@@ -1,5 +1,5 @@
 // ⚠️ CAMBIA ESTO A false ANTES DE ENVIÁRSELO A TU NOVIA
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
 const NOMBRE = "Mi amor";
 const WHATSAPP = "50258273158";
 const ANIO = 2026;
@@ -158,7 +158,7 @@ const sorpresas = [
         titulo: "Noche de juegos",
         mensaje: "Un poquito de competencia sana nunca viene mal. Eso sí, la ganadora de hoy ya la conozco.",
         imagen: "",
-        cupon: "Vale por una tarde de juegos 🌆💛"
+        cupon: "Vale por un picnic 🌆💛"
     },
     {
         dia: 22,
@@ -202,10 +202,10 @@ sorpresas.sort((a, b) => a.dia - b.dia);
 const RAZONES = [
     "Tu risa me arregla cualquier día",
     "Cómo me cuidas sin que te lo pida",
-    "Tu forma de mirarme",
-    "Lo valiente que eres",
+    "Como no te rindes nunca y siempre das lo mejor de ti",
+    "Lo fuerte que eres",
     "Cómo te emocionas con lo que te gusta",
-    "Tus abrazos largos",
+    "Tus caricias y abrazos",
     "Tu fortaleza y determinación",
     "Tu paciencia conmigo",
     "Cómo me haces sentir especial",
