@@ -15,9 +15,31 @@ body {
 
 header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
     position: relative;
     z-index: 2;
+    padding-top: 22px;
+}
+
+/* Tira de luces navideñas */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -20px; right: -20px;
+    height: 16px;
+    background-image:
+        radial-gradient(circle at 10px 9px, #ff5252 4px, transparent 5px),
+        radial-gradient(circle at 40px 9px, #ffd700 4px, transparent 5px),
+        radial-gradient(circle at 70px 9px, #4caf50 4px, transparent 5px),
+        radial-gradient(circle at 100px 9px, #f8bbd0 4px, transparent 5px);
+    background-size: 120px 16px;
+    background-repeat: repeat-x;
+    animation: luces 2.4s ease-in-out infinite;
+}
+
+@keyframes luces {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
 }
 
 header h1 {
@@ -31,6 +53,13 @@ header p {
     font-size: 0.95rem;
     color: #f8bbd0;
     margin-bottom: 15px;
+}
+
+.botones-header {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .btn-musica {
@@ -50,61 +79,209 @@ header p {
     color: #2c0713;
 }
 
-/* Cuadrícula del calendario */
-.calendario-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
-    gap: 15px;
-    max-width: 800px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
+/* Cuenta regresiva */
+.cuenta-regresiva {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.12);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    color: #ffd700 !important;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
 }
 
+/* Barra de progreso */
+.progreso {
+    max-width: 320px;
+    margin: 0 auto 18px;
+}
+
+.progreso-fondo {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progreso-barra {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ffd700, #e91e63);
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+.progreso-texto {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #f8bbd0;
+}
+
+/* ===== Marco del calendario (madera) ===== */
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+    position: relative;
+    z-index: 2;
+    border-radius: 18px;
+    border: 4px solid #d4af37;
+    background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 14px),
+        linear-gradient(145deg, #4a2414, #2e1209);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 640px) {
+    .calendario-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+        padding: 22px;
+    }
+}
+
+/* ===== Puertitas ===== */
 .dia-card {
     aspect-ratio: 1 / 1;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    border: 2px solid rgba(255, 215, 0, 0.3);
-    border-radius: 15px;
+    position: relative;
+    perspective: 500px;
+    cursor: pointer;
+}
+
+/* Interior (lo que se ve al abrir) */
+.interior {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: radial-gradient(circle at 50% 55%, #fff3c4 0%, #f2b84b 55%, #a8651a 100%);
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+/* La puerta */
+.puerta {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 215, 0, 0.75);
+    background: linear-gradient(145deg, #b71c1c, #7f0f1f);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.3s;
-    position: relative;
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
-.dia-card:hover {
-    transform: translateY(-4px);
-    border-color: #ffd700;
+/* Marco interior de la puerta */
+.puerta::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 5px;
+    pointer-events: none;
 }
+
+/* Manija */
+.puerta::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff2b0, #d4af37);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Colores alternados */
+.dia-card.c0 .puerta { background: linear-gradient(145deg, #c62828, #7f0f1f); }
+.dia-card.c1 .puerta { background: linear-gradient(145deg, #2e7d4f, #0f3d26); }
+.dia-card.c2 .puerta { background: linear-gradient(145deg, #f0d98a, #c9a24b); }
+.dia-card.c3 .puerta { background: linear-gradient(145deg, #e0407a, #8e0e3d); }
 
 .dia-numero {
     font-family: 'Mountains of Christmas', cursive;
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: bold;
+    line-height: 1;
+    color: #fff8e1;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.dia-card.c2 .dia-numero {
+    color: #7f0f1f;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .dia-estado {
-    font-size: 0.8rem;
-    margin-top: 4px;
+    font-size: 0.7rem;
+    margin-top: 3px;
+    position: relative;
 }
 
-/* Estado: Día ya abierto */
-.dia-card.abierto {
-    background: rgba(212, 175, 55, 0.25);
-    border-color: #ffd700;
+/* Asomarse al pasar el mouse */
+.dia-card:not(.bloqueado):not(.abierta):hover .puerta {
+    transform: rotateY(-18deg);
 }
 
-/* Estado: Día bloqueado (futuro) */
+/* Puerta abierta */
+.dia-card.abierta .puerta {
+    transform: rotateY(-115deg);
+}
+
+/* Bloqueado (futuro) */
 .dia-card.bloqueado {
-    opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* Ventana Modal */
+.dia-card.bloqueado .puerta {
+    filter: brightness(0.55) saturate(0.7);
+}
+
+/* Día 24 especial */
+.dia-card.especial .puerta {
+    background: linear-gradient(145deg, #ffd700, #e91e63);
+    border-color: #fff3b0;
+}
+
+.dia-card.especial .dia-numero {
+    color: #fff;
+}
+
+.dia-card.especial::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    animation: brillo 2s ease-in-out infinite;
+}
+
+@keyframes brillo {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* ===== Ventana Modal ===== */
 .modal {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -127,10 +304,25 @@ header p {
     border-radius: 20px;
     max-width: 420px;
     width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
     text-align: center;
     position: relative;
     border: 3px solid #d4af37;
     animation: aparecer 0.3s ease;
+}
+
+.modal-contenido.final {
+    max-width: 520px;
+    background: linear-gradient(180deg, #fff8f0, #ffe9ee);
+    border-color: #ffd700;
+}
+
+.modal-contenido.final p {
+    white-space: pre-line;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.7;
 }
 
 @keyframes aparecer {
@@ -198,6 +390,24 @@ header p {
     font-size: 0.75rem;
 }
 
+/* Galería de cupones */
+.lista-cupones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lista-cupones .cupon {
+    margin-top: 0;
+    text-align: center;
+}
+
+.lista-cupones .vacio {
+    color: #777;
+    font-size: 0.95rem;
+    padding: 10px 0;
+}
+
 /* Copos de nieve */
 .copo {
     position: fixed;
@@ -206,9 +416,98 @@ header p {
     user-select: none;
     pointer-events: none;
     z-index: 1;
+    will-change: transform;
     animation: caer linear infinite;
 }
 
 @keyframes caer {
     to { transform: translateY(105vh); }
+}
+
+/* Confeti */
+.confeti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 400;
+}
+
+/* Pantalla de bienvenida */
+.bienvenida {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a0b12 0%, #4a0e23 50%, #2c0713 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    padding: 20px;
+    transition: opacity 0.6s ease;
+}
+
+.bienvenida.saliendo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bienvenida-carta {
+    background: #fff8f0;
+    color: #333;
+    max-width: 440px;
+    width: 100%;
+    padding: 30px 25px;
+    border-radius: 20px;
+    border: 3px solid #d4af37;
+    text-align: center;
+    animation: aparecer 0.6s ease;
+}
+
+.bienvenida-emoji {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.bienvenida-carta h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    color: #b71c1c;
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.bienvenida-carta p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.btn-bienvenida {
+    display: block;
+    width: 100%;
+    background: #b71c1c;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-bienvenida:hover {
+    background: #d32f2f;
+    transform: translateY(-2px);
+}
+
+.btn-bienvenida.secundario {
+    background: transparent;
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+.btn-bienvenida.secundario:hover {
+    background: transparent;
+    color: #b71c1c;
 }
